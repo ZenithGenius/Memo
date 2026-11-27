@@ -105,7 +105,7 @@ function Retention({ d }: { d: Dashboard }) {
           return (
             <div key={r.months}>
               <div className="mb-1.5 flex items-baseline justify-between text-sm">
-                <span className="font-medium text-fg">{r.months} mois</span>
+                <span className="ui-cell-strong">{r.months} mois</span>
                 <span className="text-fg-muted">
                   <span className="font-heading text-base font-semibold text-fg">{percent(r.retained, r.cohort)}</span> · {r.retained}/{r.cohort}
                 </span>
@@ -116,7 +116,7 @@ function Retention({ d }: { d: Dashboard }) {
             </div>
           );
         })}
-        {rows.every((r) => r.cohort === 0) && <p className="text-xs text-fg-muted">Pas encore assez d'historique : les premiers chiffres apparaîtront 3 mois après les premiers abonnements.</p>}
+        {rows.every((r) => r.cohort === 0) && <p className="ui-meta">Pas encore assez d'historique : les premiers chiffres apparaîtront 3 mois après les premiers abonnements.</p>}
       </div>
     </Card>
   );
@@ -143,12 +143,12 @@ function Expiring({ onOpen }: { onOpen: (a: AccountRef) => void }) {
             <li key={a.user_id}>
               <button type="button" onClick={() => { onOpen({ userId: a.user_id, email: a.email }); }} className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left hover:bg-muted-surface">
                 <div className="min-w-0">
-                  <div className="truncate font-semibold text-fg">{a.email}</div>
-                  <div className="text-xs text-fg-muted">{a.phone ?? "Pas de téléphone"}</div>
+                  <div className="ui-cell-strong truncate">{a.email}</div>
+                  <div className="ui-meta">{a.phone ?? "Pas de téléphone"}</div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <Badge tone="warning">{a.plan_name ?? "Abonnement"}</Badge>
-                  <span className="text-xs text-fg-muted">{dateFr(a.valid_until)}</span>
+                  <span className="ui-meta">{dateFr(a.valid_until)}</span>
                 </div>
               </button>
             </li>
@@ -181,9 +181,9 @@ function RecentActivity() {
             <li key={e.id} className="flex items-start justify-between gap-3 px-5 py-3 text-sm">
               <div className="min-w-0">
                 <div className="text-fg">{describe(e)}</div>
-                <div className="truncate text-xs text-fg-muted">{actorName(e.actor, emails.data)}</div>
+                <div className="ui-meta truncate">{actorName(e.actor, emails.data)}</div>
               </div>
-              <span className="shrink-0 text-xs text-fg-muted">{dateTimeFr(e.at)}</span>
+              <span className="ui-meta shrink-0">{dateTimeFr(e.at)}</span>
             </li>
           ))}
         </ul>

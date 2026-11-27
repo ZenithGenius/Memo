@@ -40,7 +40,7 @@ export default function AuditPage() {
                 rows={d.rows}
                 rowKey={(e) => String(e.id)}
                 columns={[
-                  { key: "at", header: "Quand", primary: true, cell: (e) => <span className="font-medium text-fg">{dateTimeFr(e.at)}</span> },
+                  { key: "at", header: "Quand", primary: true, cell: (e) => <span className="ui-cell-strong">{dateTimeFr(e.at)}</span> },
                   { key: "action", header: "Action", cell: (e) => describe(e) },
                   { key: "actor", header: "Par", cell: (e) => author(e.actor) },
                   { key: "details", header: "Détails", cell: (e) => <AuditDetails entry={e} author={author} /> },
@@ -61,12 +61,12 @@ function AuditDetails({ entry, author }: { entry: AuditEntry; author: (id: strin
     <details className="text-sm">
       <summary className="cursor-pointer text-accent-strong hover:underline">Détails</summary>
       {changes.length === 0 ? (
-        <p className="mt-2 text-xs text-fg-muted">Aucun détail à afficher.</p>
+        <p className="ui-meta mt-2">Aucun détail à afficher.</p>
       ) : (
         <dl className="mt-2 grid gap-1 text-xs">
           {changes.map((c) => (
             <div key={c.label} className="flex flex-wrap gap-x-1.5">
-              <dt className="font-semibold text-fg">{c.label} :</dt>
+              <dt className="ui-cell-strong">{c.label} :</dt>
               <dd className="break-words text-fg-secondary">
                 {c.before !== undefined && <><span className="text-fg-muted line-through">{c.before}</span>{" → "}</>}
                 {c.after}

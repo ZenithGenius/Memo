@@ -1,5 +1,5 @@
 // Vues de l'écran Contenu : affichage seul, à partir des contrôleurs.
-import { FolderPlus, Images, Pencil, Send } from "lucide-react";
+import { Eye, EyeOff, FolderPlus, Images, Pencil, Send, Trash2 } from "lucide-react";
 import { Badge, Chip } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -7,6 +7,7 @@ import { DataTable } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/feedback";
 import { FilterSelect, ListToolbar, ResultSummary, SearchInput } from "@/components/ui/filters";
 import { Field, Input } from "@/components/ui/form";
+import { RowMenu, type RowAction } from "@/components/ui/row-menu";
 import { AUDIENCES, LEVELS, TIERS } from "@/lib/content";
 import { dateTimeFr } from "@/lib/format";
 import type { CategoryRow, PictogramRow, ReleaseRow } from "./api";
@@ -80,12 +81,14 @@ export function PictogramsTable({ rows, categories, published, writable, actions
     <DataTable
       rows={rows}
       rowKey={(p) => p.code}
+      rowLabel={(p) => `Modifier ${p.labels.fr.label}`}
+      onRowClick={writable ? onEdit : undefined}
       columns={[
         { key: "image", header: "Image", cell: (p) => <PictogramImage sha256={p.image_sha256} asset={p.image_asset} /> },
         { key: "word", header: "Mot", primary: true, cell: (p) => (
           <div className="min-w-0">
-            <div className="font-semibold text-fg">{p.labels.fr.label}</div>
-            <div className="text-xs text-fg-muted">{p.labels.en.label} · {p.code}</div>
+            <div className="ui-cell-strong">{p.labels.fr.label}</div>
+            <div className="ui-meta">{p.labels.en.label} · {p.code}</div>
           </div>
         ) },
         { key: "category", header: "Catégorie", desktopOnly: true, cell: (p) => categoryName(p.category_code) },
@@ -95,17 +98,21 @@ export function PictogramsTable({ rows, categories, published, writable, actions
         { key: "status", header: "Statut", cell: (p) => (
           !published.has(p.code) ? <Badge tone="info">Brouillon</Badge> : p.active ? <Badge tone="success">Publié</Badge> : <Badge tone="neutral">Retiré</Badge>
         ) },
-        { key: "actions", header: "", align: "right", cell: (p) => writable && (
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button size="sm" variant="secondary" icon={<Pencil className="size-3.5" />} onClick={() => { onEdit(p); }}>Modifier</Button>
-            {published.has(p.code)
-              ? <Button size="sm" variant={p.active ? "soft-danger" : "soft-accent"} onClick={() => void actions.toggleActive(p)}>{p.active ? "Retirer" : "Remettre"}</Button>
-              : <Button size="sm" variant="soft-danger" onClick={() => void actions.deleteDraft(p)}>Supprimer</Button>}
-          </div>
+        { key: "actions", header: "", align: "right", desktopOnly: !writable, cell: (p) => writable && (
+          <RowMenu label={`Actions pour ${p.labels.fr.label}`} items={pictogramActions(p, published.has(p.code), actions, onEdit)} />
         ) },
       ]}
     />
   );
+}
+
+/** Actions du menu d'un pictogramme : un brouillon se supprime, un mot publié se retire ou se remet. */
+function pictogramActions(p: PictogramRow, isPublished: boolean, actions: PictogramActions, onEdit: (p: PictogramRow) => void): RowAction[] {
+  const edit: RowAction = { key: "edit", label: "Modifier", icon: <Pencil className="size-4" />, onSelect: () => { onEdit(p); } };
+  if (!isPublished) return [edit, { key: "delete", label: "Supprimer le brouillon", icon: <Trash2 className="size-4" />, danger: true, onSelect: () => void actions.deleteDraft(p) }];
+  return p.active
+    ? [edit, { key: "retire", label: "Retirer", icon: <EyeOff className="size-4" />, danger: true, onSelect: () => void actions.toggleActive(p) }]
+    : [edit, { key: "restore", label: "Remettre", icon: <Eye className="size-4" />, onSelect: () => void actions.toggleActive(p) }];
 }
 
 export function CategoriesCard({ categories, pictograms, writable, onEdit }: {
@@ -127,8 +134,8 @@ export function CategoriesCard({ categories, pictograms, writable, onEdit }: {
             <div className="flex items-center gap-3">
               <span className="size-5 shrink-0 rounded-md border border-line" style={{ backgroundColor: c.color }} aria-hidden />
               <div className="min-w-0">
-                <div className="font-semibold text-fg">{c.labels.fr}</div>
-                <div className="text-xs text-fg-muted">{c.labels.en} · {c.code}</div>
+                <div className="ui-cell-strong">{c.labels.fr}</div>
+                <div className="ui-meta">{c.labels.en} · {c.code}</div>
               </div>
             </div>
           ) },

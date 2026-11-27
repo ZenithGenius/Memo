@@ -4,10 +4,10 @@ import { cn } from "./cn";
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl sm:text-[1.6rem]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-fg-muted">{description}</p>}
+        <h1 className="ui-title">{title}</h1>
+        {description && <p className="ui-subtitle mt-1 max-w-3xl">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -30,7 +30,7 @@ export function StatCard({ label, value, hint, icon, color = "blue" }: { label: 
         <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", iconColors[color])}>{icon}</span>
       </div>
       <div className="font-heading text-[1.65rem] leading-none font-semibold tracking-tight text-fg">{value}</div>
-      {hint && <div className="text-xs text-fg-muted">{hint}</div>}
+      {hint && <div className="ui-meta">{hint}</div>}
     </Card>
   );
 }

@@ -41,8 +41,8 @@ export function AccountsView({ c }: { c: AccountsList }) {
                 columns={[
                   { key: "account", header: "Compte", primary: true, cell: (a) => (
                     <div className="min-w-0">
-                      <div className="font-semibold break-all text-fg">{a.email}</div>
-                      <div className="text-xs text-fg-muted">{a.display_name ?? "Sans nom"}</div>
+                      <div className="ui-cell-strong break-all">{a.email}</div>
+                      <div className="ui-meta">{a.display_name ?? "Sans nom"}</div>
                     </div>
                   ) },
                   { key: "phone", header: "Téléphone", cell: (a) => a.phone ?? <span className="text-fg-muted">—</span> },
@@ -51,7 +51,7 @@ export function AccountsView({ c }: { c: AccountsList }) {
                     return (
                       <div className="flex flex-wrap items-center justify-end gap-x-2 md:justify-start">
                         <Badge tone={s.tone}>{a.plan_name && a.situation !== "free" ? a.plan_name : s.label}</Badge>
-                        {a.valid_until && <span className="text-xs text-fg-muted">{a.situation === "expired" ? "fini le" : "jusqu'au"} {dateFr(a.valid_until)}</span>}
+                        {a.valid_until && <span className="ui-meta">{a.situation === "expired" ? "fini le" : "jusqu'au"} {dateFr(a.valid_until)}</span>}
                       </div>
                     );
                   } },

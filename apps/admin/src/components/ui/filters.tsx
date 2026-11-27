@@ -15,7 +15,7 @@ export interface FilterOption<V extends string> {
 }
 
 const control =
-  "h-10 rounded-lg border border-line bg-raised text-sm text-fg focus:border-accent focus:ring-4 focus:ring-ring focus:outline-none";
+  "h-9 rounded-lg border border-line bg-raised text-sm text-fg focus:border-accent focus:ring-4 focus:ring-ring focus:outline-none";
 
 export function ListToolbar({ search, filters, actions }: { search?: ReactNode; filters?: ReactNode; actions?: ReactNode }) {
   return (
@@ -31,7 +31,7 @@ export function SearchInput({ value, onChange, placeholder, label }: { value: st
   const id = useId();
   return (
     <div className="grid gap-1">
-      <label htmlFor={id} className="text-xs font-medium text-fg-muted">{label}</label>
+      <label htmlFor={id} className="ui-label">{label}</label>
       <div className="relative">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-muted" aria-hidden />
         <input
@@ -59,7 +59,7 @@ export function FilterSelect<V extends string>({ label, value, onChange, options
   const active = defaultValue !== undefined && value !== defaultValue;
   return (
     <div className="grid gap-1">
-      <label htmlFor={id} className="text-xs font-medium text-fg-muted">{label}</label>
+      <label htmlFor={id} className="ui-label">{label}</label>
       <div className="relative">
         <select
           id={id}

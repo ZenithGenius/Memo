@@ -47,7 +47,7 @@ export function SubscriptionsView({ c }: { c: SubscriptionsList }) {
                 rowLabel={(r) => `Ouvrir la fiche de ${r.email}`}
                 onRowClick={(r) => { c.setAccount({ userId: r.user_id, email: r.email }); }}
                 columns={[
-                  { key: "account", header: "Compte", primary: true, cell: (r) => <span className="font-semibold break-all text-fg">{r.email}</span> },
+                  { key: "account", header: "Compte", primary: true, cell: (r) => <span className="ui-cell-strong break-all">{r.email}</span> },
                   { key: "plan", header: "Offre", cell: (r) => r.plan_name },
                   { key: "start", header: "Début", cell: (r) => dateFr(r.starts_at) },
                   { key: "end", header: "Fin", cell: (r) => dateFr(r.valid_until) },
@@ -77,7 +77,7 @@ export function PaymentsView({ c }: { c: PaymentsList }) {
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <ResultSummary shown={list.data?.total ?? 0} unit={["paiement", "paiements"]} active={filters.active} onReset={filters.reset} />
         {list.data && list.data.rows.length > 0 && (
-          <p className="mb-3 text-sm text-fg-muted">Total encaissé : <strong className="font-semibold text-fg">{fcfa(list.data.totalAmountFcfa)}</strong></p>
+          <p className="mb-3 text-sm text-fg-muted">Total encaissé : <strong className="ui-cell-strong">{fcfa(list.data.totalAmountFcfa)}</strong></p>
         )}
       </div>
       <Card>
@@ -94,7 +94,7 @@ export function PaymentsView({ c }: { c: PaymentsList }) {
                 rowLabel={(r) => (r.email ? `Ouvrir la fiche de ${r.email}` : DELETED_ACCOUNT)}
                 onRowClick={(r) => { if (r.user_id && r.email) c.setAccount({ userId: r.user_id, email: r.email }); }}
                 columns={[
-                  { key: "date", header: "Date", primary: true, cell: (r) => <span className="font-semibold text-fg">{dateTimeFr(r.paid_at)}</span> },
+                  { key: "date", header: "Date", primary: true, cell: (r) => <span className="ui-cell-strong">{dateTimeFr(r.paid_at)}</span> },
                   { key: "account", header: "Compte", cell: (r) => <span className="break-all">{r.email ?? DELETED_ACCOUNT}</span> },
                   { key: "amount", header: "Montant", align: "right", cell: (r) => fcfa(r.amount_fcfa) },
                   { key: "method", header: "Moyen", cell: (r) => <Chip>{methodLabel(r.method)}</Chip> },

@@ -221,7 +221,7 @@ function SubscriptionsCard({ subscriptions, writable }: { subscriptions: Sub[]; 
           rowKey={(s) => s.id}
           columns={[
             { key: "plan", header: "Offre", primary: true, cell: (s) => (
-              <div><div className="font-semibold text-fg">{s.plans.name}</div>{s.note && <div className="text-xs text-fg-muted">{s.note}</div>}</div>
+              <div><div className="ui-cell-strong">{s.plans.name}</div>{s.note && <div className="ui-meta">{s.note}</div>}</div>
             ) },
             { key: "until", header: "Valide jusqu'au", cell: (s) => dateFr(s.valid_until) },
             { key: "status", header: "Statut", cell: subscriptionBadge },
@@ -328,7 +328,7 @@ function PaymentsCard({ payments }: { payments: Payment[] }) {
           rows={payments}
           rowKey={(p) => p.id}
           columns={[
-            { key: "date", header: "Date", primary: true, cell: (p) => <span className="font-semibold text-fg">{dateTimeFr(p.paid_at)}</span> },
+            { key: "date", header: "Date", primary: true, cell: (p) => <span className="ui-cell-strong">{dateTimeFr(p.paid_at)}</span> },
             { key: "amount", header: "Montant", cell: (p) => fcfa(p.amount_fcfa) },
             { key: "method", header: "Moyen", cell: (p) => <Chip>{methodLabel(p.method)}</Chip> },
             { key: "ref", header: "Référence", cell: (p) => <span className="font-mono text-xs">{p.reference ?? "—"}</span> },
@@ -379,8 +379,8 @@ function DevicesCard({ devices, writable }: { devices: Device[]; writable: boole
           columns={[
             { key: "device", header: "Appareil", primary: true, cell: (d) => (
               <div>
-                <div className="font-semibold text-fg">{d.label ?? d.platform}</div>
-                <div className="text-xs text-fg-muted">
+                <div className="ui-cell-strong">{d.label ?? d.platform}</div>
+                <div className="ui-meta">
                   {d.revoked_at ? `Révoqué le ${dateFr(d.revoked_at)}` : d.installed_from_store === false ? "Installé hors boutique" : d.platform}
                 </div>
               </div>
@@ -412,7 +412,7 @@ function IssuancesCard({ issuances }: { issuances: Issuance[] }) {
           rows={issuances}
           rowKey={(i) => String(i.id)}
           columns={[
-            { key: "issued", header: "Émis", primary: true, cell: (i) => <span className="font-semibold text-fg">{dateTimeFr(i.issued_at)}</span> },
+            { key: "issued", header: "Émis", primary: true, cell: (i) => <span className="ui-cell-strong">{dateTimeFr(i.issued_at)}</span> },
             { key: "until", header: "Valide jusqu'au", cell: (i) => dateFr(i.valid_until) },
             { key: "integrity", header: "Intégrité", cell: (i) => <IntegrityBadge level={i.integrity_level} /> },
           ]}

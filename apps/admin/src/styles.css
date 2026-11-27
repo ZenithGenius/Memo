@@ -111,6 +111,18 @@
 
 .page-glow { background: var(--page-glow); }
 
+/* Échelle typographique : une taille par rôle, la même sur toutes les pages. */
+@layer components {
+  .ui-title { @apply font-heading text-[1.45rem] leading-tight font-semibold tracking-tight text-fg; }
+  .ui-subtitle { @apply text-sm leading-relaxed text-fg-muted; }
+  .ui-section { @apply font-sans text-[0.95rem] font-semibold text-fg; }
+  .ui-cell { @apply text-[0.84rem] text-fg-secondary; }
+  .ui-cell-strong { @apply text-[0.84rem] font-semibold text-fg; }
+  .ui-meta { @apply text-xs text-fg-muted; }
+  .ui-label { @apply text-xs font-medium text-fg-muted; }
+  .ui-thead { @apply text-[0.68rem] font-semibold tracking-[0.1em] text-fg-muted uppercase; }
+}
+
 @keyframes slide-in { from { transform: translateX(24px); opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
 .animate-slide-in { animation: slide-in 220ms ease; }

@@ -43,8 +43,8 @@ export function DevicesView({ c }: { c: DevicesList }) {
                 columns={[
                   { key: "device", header: "Appareil", primary: true, cell: (r) => (
                     <div>
-                      <div className="font-semibold text-fg">{r.label ?? r.platform}</div>
-                      {r.installed_from_store === false && <div className="text-xs text-fg-muted">Installé hors boutique</div>}
+                      <div className="ui-cell-strong">{r.label ?? r.platform}</div>
+                      {r.installed_from_store === false && <div className="ui-meta">Installé hors boutique</div>}
                     </div>
                   ) },
                   { key: "account", header: "Compte", cell: (r) => (

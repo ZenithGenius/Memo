@@ -145,7 +145,7 @@ function AdminsTable({ rows, writable, selfId }: { rows: AdminRow[]; writable: b
           header: "Administrateur",
           primary: true,
           cell: (a) => (
-            <span className="font-semibold break-all text-fg">
+            <span className="ui-cell-strong break-all">
               {a.email}
               {a.user_id === selfId && <span className="font-normal text-fg-muted"> (vous)</span>}
             </span>

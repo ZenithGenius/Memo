@@ -7,15 +7,15 @@ type Size = "sm" | "md";
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-white shadow-sm hover:bg-accent-strong",
   secondary: "border-line bg-raised text-fg hover:border-accent-border hover:bg-accent-muted",
-  danger: "bg-red-500 text-white hover:bg-red-600",
+  danger: "bg-danger text-white hover:opacity-90",
   ghost: "bg-transparent text-fg-muted hover:bg-subtle hover:text-fg",
-  "soft-danger": "border-danger-border bg-danger-muted text-danger hover:bg-red-500 hover:text-white",
+  "soft-danger": "border-danger-border bg-danger-muted text-danger hover:bg-danger hover:text-white",
   "soft-accent": "border-accent-border bg-accent-muted text-accent-strong hover:bg-accent hover:text-white",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-auto rounded-lg px-2.5 py-1.5 text-xs",
-  md: "h-10 rounded-xl px-4 text-sm",
+  sm: "h-8 rounded-md px-2.5 text-xs",
+  md: "h-9 rounded-lg px-3.5 text-sm",
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
