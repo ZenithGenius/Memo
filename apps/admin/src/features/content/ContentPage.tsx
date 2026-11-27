@@ -18,6 +18,12 @@ export default function ContentPage() {
       <PageHeader
         title="Contenu"
         description="Catégories et pictogrammes, gratuits ou réservés aux abonnés : mots en français et en anglais, images, niveaux."
+        help={
+          <>
+            <strong>Publier :</strong> une modification n'arrive dans l'application qu'après publication ; les téléphones la reçoivent à leur prochaine synchronisation.
+            <br /><strong>Images :</strong> « Dans l'app » signifie que l'image est livrée dans l'application mais pas encore envoyée au serveur ; « Sans image », qu'elle reste à créer (le mot ne s'affiche alors pas au niveau débutant).
+          </>
+        }
         actions={c.writable ? (
           <>
             <Button variant="secondary" icon={<FolderPlus className="size-4" />} disabled={c.loading} onClick={c.newCategory}>Nouvelle catégorie</Button>

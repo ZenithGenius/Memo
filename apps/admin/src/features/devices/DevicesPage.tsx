@@ -19,7 +19,11 @@ export function DevicesView({ c }: { c: DevicesList }) {
   const { filters, list } = c;
   return (
     <>
-      <PageHeader title="Appareils" description="Appareils enregistrés par les comptes : intégrité, dernière activité et révocation." />
+      <PageHeader
+        title="Appareils"
+        description="Appareils enregistrés par les comptes : intégrité, dernière activité et révocation."
+        help={<>Un téléphone s'enregistre quand un compte s'y connecte dans l'application. <strong>Révoquer</strong> l'empêche de recevoir le contenu payant ; on peut le rétablir. <strong>À vérifier</strong> : intégrité basique ou en échec (téléphone modifié, application hors boutique).</>}
+      />
       <ListToolbar
         search={<SearchInput label="Rechercher" placeholder="E-mail du compte" value={filters.values.q} onChange={(q) => { filters.set({ q }); }} />}
         filters={<FilterSelect label="Statut" value={filters.values.statut} defaultValue="all" options={DEVICE_SCOPES} onChange={(statut) => { filters.set({ statut }); }} />}
