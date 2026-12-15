@@ -330,6 +330,16 @@ Accès des agents : serveur MCP communautaire `kiwi-tcms-mcp-server` (danish54),
 - le volume `seaweedfs-data` (images) ;
 - les fichiers `.env` et `s3.json`.
 
+## Contrôle de santé (surveillance)
+
+La fonction serveur `health` vérifie la base de données et le stockage des images (lecture réelle d'un objet dans SeaweedFS). Elle répond 200 et `{"status":"ok"}` quand tout répond, 503 et `{"status":"degraded"}` sinon, avec l'état de chaque composant et jamais le détail d'une erreur.
+
+```bash
+curl -s https://api.<domaine>/functions/v1/health -H "Authorization: Bearer <clé anon>"
+```
+
+La clé anon est publique (elle est dans l'application). Dans Uptime Kuma : moniteur HTTP(s) sur cette adresse, en-tête `Authorization: Bearer <clé anon>`, code attendu 200, intervalle 60 s.
+
 ## Vérifications rapides
 
 ```bash

@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { EmptyState, ErrorPanel, Skeleton } from "@/components/ui/feedback";
+import { AnimatedNumber } from "@/components/ui/animated-number";
+import { InfoTip } from "@/components/ui/info-tip";
 import { PageHeader, StatCard } from "@/components/ui/page";
 import { AccountDrawer, type AccountRef } from "@/features/accounts/AccountDrawer";
 import { actorName, useAdminEmails } from "@/features/audit/api";
@@ -14,6 +16,7 @@ import { describe } from "@/lib/audit";
 import type { AccountRow } from "@/lib/rpc-types";
 import { dateFr, dateTimeFr, fcfa, monthLabel, percent } from "@/lib/format";
 import { useDashboard, type Dashboard } from "./api";
+import { KPI_FORMULAS } from "./model";
 
 export default function DashboardPage() {
   const dashboard = useDashboard();
@@ -53,16 +56,17 @@ export default function DashboardPage() {
 }
 
 function Kpis({ d }: { d: Dashboard }) {
+  const n = (v: number) => <AnimatedNumber value={v} />;
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <StatCard label="Encaissé ce mois" value={fcfa(d.revenue_this_month_fcfa)} icon={<Coins className="size-4.5" />} color="green" hint="Paiements enregistrés" />
-      <StatCard label="Abonnés actifs" value={d.active_subscribers} icon={<Users className="size-4.5" />} hint={`Revenu récurrent estimé : ${fcfa(d.mrr_fcfa)}`} />
-      <StatCard label="Nouveaux abonnés" value={d.new_subscribers_this_month} icon={<UserPlus className="size-4.5" />} color="green" hint="Premier abonnement ce mois" />
-      <StatCard label="Résiliations" value={d.cancellations_this_month} icon={<UserMinus className="size-4.5" />} color="amber" hint="Ce mois" />
-      <StatCard label="Comptes créés" value={d.accounts_this_month} icon={<UserPlus className="size-4.5" />} hint={`${d.accounts_total} au total`} />
-      <StatCard label="Taux de conversion" value={percent(d.ever_subscribed, d.accounts_total)} icon={<TrendingUp className="size-4.5" />} hint="Comptes déjà abonnés au moins une fois" />
-      <StatCard label="Expirent sous 7 jours" value={d.expiring_7_days} icon={<BellRing className="size-4.5" />} color={d.expiring_7_days > 0 ? "amber" : "green"} hint="À relancer" />
-      <StatCard label="Appareils à vérifier" value={d.integrity_alerts} icon={<ShieldAlert className="size-4.5" />} color={d.integrity_alerts > 0 ? "red" : "green"} hint="Intégrité douteuse" />
+      <StatCard label="Encaissé ce mois" value={<AnimatedNumber value={d.revenue_this_month_fcfa} format={fcfa} />} icon={<Coins className="size-4.5" />} color="green" hint="Paiements enregistrés" formula={KPI_FORMULAS.revenue} />
+      <StatCard label="Abonnés actifs" value={n(d.active_subscribers)} icon={<Users className="size-4.5" />} hint={<>Revenu récurrent estimé : {fcfa(d.mrr_fcfa)} <InfoTip label="Comment est estimé le revenu récurrent" align="left">{KPI_FORMULAS.mrr}</InfoTip></>} formula={KPI_FORMULAS.active} />
+      <StatCard label="Nouveaux abonnés" value={n(d.new_subscribers_this_month)} icon={<UserPlus className="size-4.5" />} color="green" hint="Premier abonnement ce mois" formula={KPI_FORMULAS.newSubscribers} />
+      <StatCard label="Résiliations" value={n(d.cancellations_this_month)} icon={<UserMinus className="size-4.5" />} color="amber" hint="Ce mois" formula={KPI_FORMULAS.cancellations} />
+      <StatCard label="Comptes créés" value={n(d.accounts_this_month)} icon={<UserPlus className="size-4.5" />} hint={`${d.accounts_total} au total`} formula={KPI_FORMULAS.accounts} />
+      <StatCard label="Taux de conversion" value={percent(d.ever_subscribed, d.accounts_total)} icon={<TrendingUp className="size-4.5" />} hint="Comptes déjà abonnés au moins une fois" formula={KPI_FORMULAS.conversion} />
+      <StatCard label="Expirent sous 7 jours" value={n(d.expiring_7_days)} icon={<BellRing className="size-4.5" />} color={d.expiring_7_days > 0 ? "amber" : "green"} hint="À relancer" formula={KPI_FORMULAS.expiring} />
+      <StatCard label="Appareils à vérifier" value={n(d.integrity_alerts)} icon={<ShieldAlert className="size-4.5" />} color={d.integrity_alerts > 0 ? "red" : "green"} hint="Intégrité douteuse" formula={KPI_FORMULAS.integrity} />
     </div>
   );
 }
@@ -105,7 +109,7 @@ function Retention({ d }: { d: Dashboard }) {
           return (
             <div key={r.months}>
               <div className="mb-1.5 flex items-baseline justify-between text-sm">
-                <span className="font-medium text-fg">{r.months} mois</span>
+                <span className="ui-cell-strong">{r.months} mois</span>
                 <span className="text-fg-muted">
                   <span className="font-heading text-base font-semibold text-fg">{percent(r.retained, r.cohort)}</span> · {r.retained}/{r.cohort}
                 </span>
@@ -116,7 +120,7 @@ function Retention({ d }: { d: Dashboard }) {
             </div>
           );
         })}
-        {rows.every((r) => r.cohort === 0) && <p className="text-xs text-fg-muted">Pas encore assez d'historique : les premiers chiffres apparaîtront 3 mois après les premiers abonnements.</p>}
+        {rows.every((r) => r.cohort === 0) && <p className="ui-meta">Pas encore assez d'historique : les premiers chiffres apparaîtront 3 mois après les premiers abonnements.</p>}
       </div>
     </Card>
   );
@@ -143,12 +147,12 @@ function Expiring({ onOpen }: { onOpen: (a: AccountRef) => void }) {
             <li key={a.user_id}>
               <button type="button" onClick={() => { onOpen({ userId: a.user_id, email: a.email }); }} className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left hover:bg-muted-surface">
                 <div className="min-w-0">
-                  <div className="truncate font-semibold text-fg">{a.email}</div>
-                  <div className="text-xs text-fg-muted">{a.phone ?? "Pas de téléphone"}</div>
+                  <div className="ui-cell-strong truncate">{a.email}</div>
+                  <div className="ui-meta">{a.phone ?? "Pas de téléphone"}</div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <Badge tone="warning">{a.plan_name ?? "Abonnement"}</Badge>
-                  <span className="text-xs text-fg-muted">{dateFr(a.valid_until)}</span>
+                  <span className="ui-meta">{dateFr(a.valid_until)}</span>
                 </div>
               </button>
             </li>
@@ -181,9 +185,9 @@ function RecentActivity() {
             <li key={e.id} className="flex items-start justify-between gap-3 px-5 py-3 text-sm">
               <div className="min-w-0">
                 <div className="text-fg">{describe(e)}</div>
-                <div className="truncate text-xs text-fg-muted">{actorName(e.actor, emails.data)}</div>
+                <div className="ui-meta truncate">{actorName(e.actor, emails.data)}</div>
               </div>
-              <span className="shrink-0 text-xs text-fg-muted">{dateTimeFr(e.at)}</span>
+              <span className="ui-meta shrink-0">{dateTimeFr(e.at)}</span>
             </li>
           ))}
         </ul>

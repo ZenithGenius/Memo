@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Pencil, Tags } from "lucide-react";
+import { Eye, EyeOff, Pencil, Tags } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm, type FieldErrors, type UseFormRegister } from "react-hook-form";
 import { z } from "zod";
@@ -13,6 +13,7 @@ import { EmptyState, ErrorPanel, Skeleton } from "@/components/ui/feedback";
 import { Field, Input } from "@/components/ui/form";
 import { Drawer, useConfirm } from "@/components/ui/overlay";
 import { PageHeader } from "@/components/ui/page";
+import { RowMenu } from "@/components/ui/row-menu";
 import { report, userMessage } from "@/lib/errors";
 import { fcfa } from "@/lib/format";
 import { canWrite } from "@/lib/roles";
@@ -96,6 +97,8 @@ function PlansTable({ rows, writable, onEdit }: { rows: PlanRow[]; writable: boo
     <DataTable
       rows={rows}
       rowKey={(p) => p.code}
+      rowLabel={(p) => `Modifier l'offre ${p.name}`}
+      onRowClick={writable ? onEdit : undefined}
       columns={[
         {
           key: "name",
@@ -103,8 +106,8 @@ function PlansTable({ rows, writable, onEdit }: { rows: PlanRow[]; writable: boo
           primary: true,
           cell: (p) => (
             <div className="min-w-0">
-              <div className="font-semibold text-fg">{p.name}</div>
-              <div className="text-xs text-fg-muted">{p.code}</div>
+              <div className="ui-cell-strong">{p.name}</div>
+              <div className="ui-meta">{p.code}</div>
             </div>
           ),
         },
@@ -120,24 +123,17 @@ function PlansTable({ rows, writable, onEdit }: { rows: PlanRow[]; writable: boo
           key: "actions",
           header: "",
           align: "right",
-          cell: (p) => {
-            if (!writable) return null;
-            return (
-              <div className="flex flex-wrap justify-end gap-2">
-                <Button size="sm" variant="secondary" icon={<Pencil className="size-3.5" />} onClick={() => { onEdit(p); }}>
-                  Modifier
-                </Button>
-                <Button
-                  size="sm"
-                  variant={p.active ? "soft-danger" : "soft-accent"}
-                  loading={setActive.isPending}
-                  onClick={() => void toggleActive(p)}
-                >
-                  {p.active ? "Retirer de la vente" : "Remettre en vente"}
-                </Button>
-              </div>
-            );
-          },
+          cell: (p) => writable && (
+            <RowMenu
+              label={`Actions pour l'offre ${p.name}`}
+              items={[
+                { key: "edit", label: "Modifier", icon: <Pencil className="size-4" />, onSelect: () => { onEdit(p); } },
+                p.active
+                  ? { key: "off", label: "Retirer de la vente", icon: <EyeOff className="size-4" />, danger: true, onSelect: () => void toggleActive(p) }
+                  : { key: "on", label: "Remettre en vente", icon: <Eye className="size-4" />, onSelect: () => void toggleActive(p) },
+              ]}
+            />
+          ),
         },
       ]}
     />
